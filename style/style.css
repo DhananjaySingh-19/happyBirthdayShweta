@@ -1,44 +1,89 @@
-html {
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
   font-family: "Work Sans", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #fff0f5 0%,
+    #ffe4ec 45%,
+    #fce4ec 100%
+  );
+  color: #49313c;
 }
+
+
+/* =========================================
+   2. MAIN CONTAINER
+========================================= */
 
 .container {
+  width: 100%;
+  max-width: 1100px;
   height: 100vh;
-  width: 100vh;
+  height: 100svh;
+  min-height: 500px;
   margin: 0 auto;
-  text-align: center;
-  visibility: hidden;
   position: relative;
   overflow: hidden;
+  text-align: center;
+  visibility: hidden;
+  isolation: isolate;
 }
 
-.container div.six {
-  top: 10vh;
-  z-index: 1;
-}
+/* Support both original divs and updated sections */
 
-.container div.seven,
-.container div.eight {
-  width: 100vw;
-  height: 100vh;
-  position: fixed;
-  top: 0;
-}
-
-.container > div {
+.container > div,
+.container > section {
   position: absolute;
   left: 0;
   right: 0;
   top: 20vh;
+  width: 100%;
 }
 
+/* Main animated content */
+
+.container .one {
+  z-index: 2;
+}
+
+.container .six {
+  top: 10vh;
+  z-index: 1;
+}
+
+
+/* =========================================
+   3. OPENING GREETING
+========================================= */
+
 .one {
-  font-size: 4.5rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -2px;
+  color: #b84c75;
 }
 
 .one > img {
@@ -49,26 +94,51 @@ body {
 }
 
 .two {
-  font-size: 1.2rem;
-  font-weight: lighter;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 300;
+  color: #85616f;
+  letter-spacing: 0.5px;
 }
+
+
+/* =========================================
+   4. BIRTHDAY ANNOUNCEMENT
+========================================= */
 
 .three {
-  font-size: 3rem;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 600;
+  color: #d85c88;
+  letter-spacing: -1px;
 }
 
+
+/* =========================================
+   5. MESSAGE BOX
+========================================= */
+
 .four .text-box {
-  width: 600px;
+  width: min(600px, 85%);
   margin: 0 auto;
-  border: 3px solid #aaa;
-  border-radius: 5px;
-  padding: 10px;
+  padding: 22px 25px;
   position: relative;
+
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(216, 92, 136, 0.3);
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 35px rgba(184, 76, 117, 0.12);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .text-box p {
   margin: 0;
   text-align: left;
+  line-height: 1.7;
+  color: #60404f;
 }
 
 .text-box span {
@@ -77,29 +147,54 @@ body {
 
 .text-box .fake-btn {
   position: absolute;
-  right: 5px;
-  bottom: 5px;
+  right: 12px;
+  bottom: -45px;
+
+  padding: 8px 18px;
+
   color: #fff;
-  background-color: rgb(21, 161, 237);
-  padding: 5px 8px;
-  border-radius: 3px;
+  background: #d85c88;
+  border-radius: 25px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  box-shadow: 0 5px 15px rgba(216, 92, 136, 0.25);
 }
 
+
+/* =========================================
+   6. BIRTHDAY STORY
+========================================= */
+
 .five p {
-  font-size: 2rem;
   position: absolute;
   left: 0;
   right: 0;
+
+  margin: 0 auto;
+
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 400;
+  color: #71485a;
+  line-height: 1.5;
+
+  padding: 0 15px;
 }
 
 .idea-3 strong {
-  padding: 3px 5px;
-  border-radius: 3px;
+  padding: 4px 9px;
+  border-radius: 7px;
   display: inline-block;
+
+  color: #fff;
+  background: #d85c88;
 }
 
 .five .idea-5 {
-  font-size: 4rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 600;
+  color: #c34f7c;
 }
 
 .idea-5 span,
@@ -109,8 +204,16 @@ body {
 }
 
 .idea-6 span {
-  font-size: 15rem;
+  font-size: clamp(8rem, 22vw, 15rem);
+  font-weight: 700;
+  color: #d85c88;
+  text-shadow: 0 10px 25px rgba(184, 76, 117, 0.15);
 }
+
+
+/* =========================================
+   7. MAIN BIRTHDAY PHOTO
+========================================= */
 
 .six {
   position: relative;
@@ -122,17 +225,72 @@ body {
   height: auto;
 }
 
+.six .lydia-dp {
+  max-width: min(320px, 65vw);
+  max-height: 48vh;
+  object-fit: cover;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 40px rgba(120, 55, 80, 0.2);
+
+  border: 5px solid rgba(255, 255, 255, 0.9);
+}
+
 .six .hat {
   position: absolute;
   width: 80px;
   top: -35px;
-  left: 41.5%;
-  /* transform: scale(0.1); */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.wish {
+  margin-top: 22px;
+  padding: 0 15px;
+}
+
+.wish-hbd {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d85c88;
+}
+
+.wish h5 {
+  margin: 12px 0 0;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #80576a;
+}
+
+
+/* =========================================
+   8. BALLOONS
+========================================= */
+
+.container .seven {
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+  z-index: 0;
 }
 
 .baloons img {
   display: inline-block;
   position: absolute;
+  max-width: 100px;
 }
 
 .baloons img:nth-child(even) {
@@ -147,6 +305,24 @@ body {
   left: 30%;
 }
 
+
+/* =========================================
+   9. ANIMATED CIRCLES
+========================================= */
+
+.container .eight {
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
 .eight svg {
   width: 25px;
   position: absolute;
@@ -155,6 +331,9 @@ body {
   visibility: hidden;
   z-index: -1;
 }
+
+
+/* Circle colors */
 
 .eight svg:nth-child(1) {
   top: 7vh;
@@ -165,19 +344,19 @@ body {
 .eight svg:nth-child(2) {
   top: 23vh;
   left: 35vw;
-  fill: #7dd175;
+  fill: #f5a5b9;
 }
 
 .eight svg:nth-child(3) {
   top: 33vh;
   left: 23vw;
-  fill: #349d8b;
+  fill: #e68ba8;
 }
 
 .eight svg:nth-child(4) {
   top: 43vh;
   left: 57vw;
-  fill: #347a9d;
+  fill: #f4a6c1;
 }
 
 .eight svg:nth-child(5) {
@@ -210,65 +389,126 @@ body {
   fill: #9a90da;
 }
 
-.wish-hbd {
-  font-size: 3em;
-  margin: 0;
-  text-transform: uppercase;
-}
 
-.wish h5 {
-  font-weight: lighter;
-  font-size: 2rem;
-  margin: 10px 0 0;
+/* =========================================
+   10. FINAL MESSAGE
+========================================= */
+
+.nine {
+  padding: 0 20px;
 }
 
 .nine p {
-  font-size: 2rem;
-  font-weight: lighter;
+  margin: 12px 0;
+
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 300;
+  line-height: 1.6;
+
+  color: #71485a;
 }
 
 #replay {
+  position: relative;
   z-index: 3;
   cursor: pointer;
+
+  color: #c34f7c;
+  font-weight: 500;
+
+  text-decoration: underline;
+  text-decoration-color: rgba(195, 79, 124, 0.4);
+  text-underline-offset: 5px;
+
+  transition: color 0.3s ease;
 }
 
-/* Media Queries */
-@media screen and (max-height: 1000px) {
-  .six .hat {
-    left: 40%;
-  }
+#replay:hover {
+  color: #e05d92;
 }
 
-@media screen and (max-height: 800px) {
-  .six .hat {
-    left: 37%;
-  }
+.last-smile {
+  color: #d85c88;
 }
 
-@media screen and (max-height: 700px) {
-  .six .hat {
-    left: 32%;
-  }
-}
 
-@media screen and (max-height: 850px) and (max-width: 450px) {
-  .six .hat {
-    left: 32%;
-  }
-}
+/* =========================================
+   11. TABLET RESPONSIVENESS
+========================================= */
 
-@media screen and (max-width: 500px) {
+@media screen and (max-width: 768px) {
+
   .container {
-    width: 90%;
+    width: 100%;
   }
 
   .four .text-box {
-    width: 90%;
+    width: 85%;
+  }
+
+  .six .lydia-dp {
+    max-width: min(280px, 65vw);
+  }
+
+  .six .hat {
+    width: 65px;
+    top: -28px;
+  }
+
+  .idea-6 span {
+    font-size: 11rem;
+  }
+
+}
+
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width: 500px) {
+
+  .container {
+    width: 100%;
+    min-height: 450px;
+  }
+
+  .container > div,
+  .container > section {
+    top: 20vh;
+  }
+
+  .one {
+    font-size: 2.7rem;
+    letter-spacing: -1px;
+  }
+
+  .two {
+    font-size: 1rem;
+  }
+
+  .three {
+    font-size: 2.3rem;
+  }
+
+  .four .text-box {
+    width: 88%;
+    padding: 16px;
+    border-radius: 14px;
   }
 
   .text-box .fake-btn {
-    right: 5px;
-    bottom: -38px;
+    right: 10px;
+    bottom: -42px;
+  }
+
+  .five p {
+    font-size: 1.5rem;
+    padding: 0 12px;
+  }
+
+  .five .idea-5 {
+    font-size: 2.7rem;
   }
 
   .idea-5 span {
@@ -276,7 +516,12 @@ body {
   }
 
   .idea-6 span {
-    font-size: 10rem;
+    font-size: 9rem;
+  }
+
+  .six .lydia-dp {
+    max-width: 65vw;
+    max-height: 40vh;
   }
 
   .six .hat {
@@ -284,16 +529,105 @@ body {
     top: -20px;
   }
 
+  .wish {
+    margin-top: 16px;
+  }
+
   .wish-hbd {
-    font-size: 2.2em;
+    font-size: 2.1rem;
+    letter-spacing: 1px;
   }
 
   .wish h5 {
-    font-size: 1.4rem;
+    font-size: 1.15rem;
+  }
+
+  .nine {
+    padding: 0 15px;
   }
 
   .nine p {
-    font-size: 1.5rem;
-    font-weight: lighter;
+    font-size: 1.3rem;
   }
+
+  .baloons img {
+    max-width: 75px;
+  }
+
+}
+
+
+/* =========================================
+   13. SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+  .one {
+    font-size: 2.2rem;
+  }
+
+  .three {
+    font-size: 1.9rem;
+  }
+
+  .five .idea-5 {
+    font-size: 2.2rem;
+  }
+
+  .idea-6 span {
+    font-size: 7rem;
+  }
+
+  .wish-hbd {
+    font-size: 1.8rem;
+  }
+
+}
+
+
+/* =========================================
+   14. SHORT SCREEN SUPPORT
+========================================= */
+
+@media screen and (max-height: 650px) {
+
+  .container > div,
+  .container > section {
+    top: 12vh;
+  }
+
+  .container .six {
+    top: 5vh;
+  }
+
+  .six .lydia-dp {
+    max-height: 35vh;
+  }
+
+  .wish {
+    margin-top: 10px;
+  }
+
+  .wish-hbd {
+    font-size: 2rem;
+  }
+
+  .wish h5 {
+    font-size: 1rem;
+  }
+
+}
+
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
 }
