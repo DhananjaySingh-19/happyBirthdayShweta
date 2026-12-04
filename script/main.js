@@ -506,7 +506,3 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeBirthdayMusic();
   fetchData();
 });
-
-document.addEventListener("DOMContentLoaded", () => {
-  fetchData();
-});
