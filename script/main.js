@@ -1,6 +1,66 @@
 
 "use strict";
 
+
+
+/* =========================================
+   BACKGROUND MUSIC CONTROLLER
+========================================= */
+
+function initializeBirthdayMusic() {
+  const music = document.getElementById("birthdayMusic");
+  const toggle = document.getElementById("musicToggle");
+  const icon = document.getElementById("musicIcon");
+  const label = document.getElementById("musicLabel");
+
+  if (!music || !toggle) return;
+
+  music.volume = 0.35;
+
+  function updateMusicButton(isPlaying) {
+    toggle.classList.toggle("playing", isPlaying);
+
+    toggle.setAttribute("aria-pressed", String(isPlaying));
+    toggle.setAttribute(
+      "aria-label",
+      isPlaying ? "Pause birthday music" : "Play birthday music"
+    );
+
+    icon.textContent = isPlaying ? "♫" : "♪";
+    label.textContent = isPlaying ? "Pause Music" : "Play Music";
+  }
+
+  toggle.addEventListener("click", async () => {
+    try {
+      if (music.paused) {
+        await music.play();
+        updateMusicButton(true);
+      } else {
+        music.pause();
+        updateMusicButton(false);
+      }
+    } catch (error) {
+      console.error("Unable to play birthday music:", error);
+      updateMusicButton(false);
+    }
+  });
+
+  music.addEventListener("ended", () => {
+    updateMusicButton(false);
+  });
+
+  music.addEventListener("pause", () => {
+    updateMusicButton(false);
+  });
+
+  music.addEventListener("play", () => {
+    updateMusicButton(true);
+  });
+
+  updateMusicButton(false);
+}
+
+
 /* =========================================
    BIRTHDAY PAGE INITIALIZATION
 ========================================= */
