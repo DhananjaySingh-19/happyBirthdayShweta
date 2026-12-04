@@ -503,5 +503,10 @@ function animationTimeline() {
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initializeBirthdayMusic();
+  fetchData();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
   fetchData();
 });
