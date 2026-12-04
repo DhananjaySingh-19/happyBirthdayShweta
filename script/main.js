@@ -13,7 +13,10 @@ function initializeBirthdayMusic() {
   const icon = document.getElementById("musicIcon");
   const label = document.getElementById("musicLabel");
 
-  if (!music || !toggle) return;
+  if (!music || !toggle || !icon || !label) {
+    console.error("Music elements are missing from HTML.");
+    return;
+  }
 
   music.volume = 0.35;
 
@@ -45,17 +48,8 @@ function initializeBirthdayMusic() {
     }
   });
 
-  music.addEventListener("ended", () => {
-    updateMusicButton(false);
-  });
-
-  music.addEventListener("pause", () => {
-    updateMusicButton(false);
-  });
-
-  music.addEventListener("play", () => {
-    updateMusicButton(true);
-  });
+  music.addEventListener("pause", () => updateMusicButton(false));
+  music.addEventListener("play", () => updateMusicButton(true));
 
   updateMusicButton(false);
 }
