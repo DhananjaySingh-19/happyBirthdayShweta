@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -237,6 +237,22 @@
 
   </main>
 
+  <!-- Birthday Music -->
+  <audio id="birthdayMusic" loop preload="auto">
+    <source src="./audio/birthday-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music Toggle Button -->
+  <button
+    id="musicToggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Play birthday music"
+    aria-pressed="false"
+  >
+    ♫ Music Off
+  </button>
+
   <!-- Animation library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
 
@@ -245,3 +261,4 @@
 
 </body>
 </html>
+```
